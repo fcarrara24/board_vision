@@ -1,0 +1,153 @@
+# Board Vision Configuration File
+
+# Board Settings
+board:
+  width: 800
+  height: 300
+  output_format: "BGR"
+
+# Grid Settings
+grid:
+  rows: 3
+  cols: 8
+  central_crop_ratio: 0.4
+
+# ArUco Marker Settings
+aruco:
+  dictionary: "DICT_4X4_50"
+  marker_ids: [0, 1, 2, 3]
+  # Detection parameters
+  adaptive_thresh_win_size_min: 3
+  adaptive_thresh_win_size_max: 23
+  adaptive_thresh_win_size_step: 10
+  corner_refinement_method: "CORNER_REFINE_SUBPIX"
+  corner_refinement_win_size: 5
+  corner_refinement_max_iterations: 30
+  corner_refinement_min_accuracy: 0.01
+
+# Homography Settings
+homography:
+  method: "RANSAC"
+  ransac_reproj_threshold: 5.0
+  border_mode: "BORDER_CONSTANT"
+  border_value: [255, 255, 255]  # White background
+  padding_ratio: 0.05
+
+# Color Classification Settings
+color_classifier:
+  supported_colors: ["empty", "red", "blue", "green", "yellow", "purple", "dark_gray"]
+  
+  # HSV color ranges (lower_hsv, upper_hsv, min_saturation, min_value)
+  color_ranges:
+    red:
+      lower_hsv: [0, 70, 50]
+      upper_hsv: [10, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    red_alt:  # Alternative red range (wraps around 180)
+      lower_hsv: [170, 70, 50]
+      upper_hsv: [180, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    blue:
+      lower_hsv: [100, 70, 50]
+      upper_hsv: [130, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    green:
+      lower_hsv: [40, 70, 50]
+      upper_hsv: [80, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    yellow:
+      lower_hsv: [20, 70, 50]
+      upper_hsv: [35, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    purple:
+      lower_hsv: [130, 70, 50]
+      upper_hsv: [170, 255, 255]
+      min_saturation: 50
+      min_value: 50
+    dark_gray:
+      lower_hsv: [0, 0, 20]
+      upper_hsv: [180, 50, 80]
+      min_saturation: 0
+      min_value: 20
+  
+  # Empty cell detection
+  empty_cell:
+    min_brightness: 200
+    max_saturation: 30
+  
+  # Classification thresholds
+  min_confidence_threshold: 0.15
+
+# Debug Settings
+debug:
+  enabled: false
+  output_dir: "debug"
+  save_cell_crops: true
+  save_intermediate_images: true
+  
+  # Image quality settings
+  image_format: "jpg"
+  image_quality: 95
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug_mode: false
+  max_file_size: 10485760  # 10MB
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+
+# Dataset Settings
+dataset:
+  base_dir: "dataset"
+  raw_images_dir: "raw_images"
+  processed_images_dir: "processed_images"
+  
+  # Dataset collection
+  auto_process_on_collect: true
+  validate_processed_images: true
+  
+  # Dataset labeling
+  auto_classify_for_labeling: true
+  preview_samples_per_class: 5
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "board_vision.log"
+  max_file_size: 10485760  # 10MB
+  backup_count: 5
+
+# Performance Settings
+performance:
+  # Image processing
+  resize_large_images: true
+  max_image_dimension: 2048
+  
+  # Parallel processing
+  enable_parallel_processing: false
+  max_workers: 4
+  
+  # Memory management
+  clear_cache_after_processing: true
+
+# Validation Settings
+validation:
+  # Board validation
+  min_markers_required: 4
+  max_reprojection_error: 10.0
+  
+  # Image validation
+  min_image_width: 100
+  min_image_height: 100
+  max_aspect_ratio: 5.0
+  
+  # Color validation
+  min_color_confidence: 0.1
+  validate_color_ranges: true
